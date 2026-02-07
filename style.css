@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap');
+
+/* --- 1. GLOBAL SETTINGS --- */
+.stApp {
+    background-color: #0e1117;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070");
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* --- 2. TYPOGRAPHY --- */
+h1, h2, h3 {
+    font-family: 'Press Start 2P', cursive !important;
+    text-transform: uppercase;
+    color: #ffffff !important;
+    text-shadow: 2px 2px #000000;
+}
+
+p, li, .stMarkdown, .caption {
+    font-family: 'Roboto', sans-serif;
+    color: #E0E0E0 !important;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* --- 3. IMAGES & PROFILE --- */
+.profile-pic {
+    width: 150px; 
+    height: 150px;
+    border-radius: 50%; 
+    border: 3px solid #00FF00; /* Green Accent */
+    object-fit: cover; 
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+/* --- 4. CAROUSEL & CARDS --- */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Desktop Height */
+    perspective: 1000px;
+    margin: 0 auto;
+    overflow: visible; /* Allows shadows/glow to bleed out */
+}
+
+.card-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    height: 400px;
+    background: #1e1e1e;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: all 0.5s ease-in-out;
+    transform-origin: center center;
+}
+
+.card-img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 15px;
+}
+
+/* Center Card (The Hero) */
+.card-center {
+    z-index: 10;
+    transform: translate(-50%, -50%) scale(1.0);
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+.card-center:hover {
+    border-color: #00FF00; /* Glows green on hover */
+}
+
+/* Side Cards (Visuals) */
+.card-left {
+    z-index: 5;
+    transform: translate(-50%, -50%) translateX(-220px) scale(0.85) rotateY(25deg);
+    filter: blur(2px) brightness(0.5);
+    pointer-events: none;
+}
+
+.card-right {
+    z-index: 5;
+    transform: translate(-50%, -50%) translateX(220px) scale(0.85) rotateY(-25deg);
+    filter: blur(2px) brightness(0.5);
+    pointer-events: none;
+}
+
+/* Text Overlay on Card */
+.card-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    background: linear-gradient(to top, #000 95%, transparent);
+    padding: 15px 10px; text-align: center;
+    border-radius: 0 0 15px 15px;
+}
+
+/* --- 5. SECTION STYLES (About & Objective) --- */
+.section-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 3px solid #00FF00; /* Green Accent Bar */
+}
+
+/* --- 6. SKILLS (ARSENAL) --- */
+.tech-container {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: start;
+}
+.tech-badge {
+    background: rgba(0,0,0,0.4); 
+    border: 1px solid #00FF00; 
+    color: #ffffff;
+    padding: 8px 12px; 
+    border-radius: 5px;
+    font-family: 'Press Start 2P', cursive; 
+    font-size: 0.65rem;
+    box-shadow: 0 0 5px rgba(0,255,0,0.1);
+}
+
+/* --- 7. TIMELINE --- */
+.timeline-box {
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 4px solid #00FF00;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 0 10px 10px 0;
+    transition: transform 0.2s;
+}
+
+.timeline-box:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-title {
+    font-family: 'Press Start 2P'; font-size: 0.85rem; color: #fff; margin-bottom: 5px;
+}
+.timeline-date {
+    color: #00FF00; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 5px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* --- 8. BUTTONS (Desktop) --- */
+.stButton > button {
+    border: 1px solid #fff;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-family: 'Press Start 2P';
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.stButton > button:hover {
+    border-color: #00FF00; color: #00FF00; box-shadow: 0 0 15px #00FF00;
+}
+
+/* --- 9. MOBILE OPTIMIZATION (CRITICAL FIX) --- */
+@media (max-width: 768px) {
+    /* 1. Shrink Container Height */
+    .carousel-container { height: 320px !important; }
+    
+    /* 2. Shrink Cards */
+    .card-3d { width: 180px !important; height: 260px !important; }
+    
+    /* 3. Adjust Side Card Positions (closer to center) */
+    .card-left { transform: translate(-50%, -50%) translateX(-110px) scale(0.8); }
+    .card-right { transform: translate(-50%, -50%) translateX(110px) scale(0.8); }
+
+    /* 4. Fix Buttons on Mobile (Visible, but Small & Centered) */
+    .stButton { text-align: center !important; }
+    .stButton > button {
+        width: auto !important; /* Prevents full-width giant bars */
+        margin: 0 auto !important;
+        padding: 10px 30px !important;
+        background: rgba(0,0,0,0.8) !important;
+        border: 2px solid #00FF00 !important;
+        font-size: 1rem !important;
+    }
+}
